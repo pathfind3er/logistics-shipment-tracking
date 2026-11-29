@@ -1,0 +1,238 @@
+{
+  "info": {
+    "name": "Logistics Shipment and Delivery Tracking System API",
+    "_postman_id": "f4b82e12-8a4f-41ce-94a3-77a5c8a2d210",
+    "description": "Complete CRUD, Timeline, Dashboard, and Negative Validation tests for Spring Boot REST API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080/api"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Customers CRUD",
+      "item": [
+        {
+          "name": "GET All Customers",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/customers"
+          }
+        },
+        {
+          "name": "POST Create Customer",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerCode\": \"CUST-1099\",\n  \"name\": \"Vanguard Freight Corp\",\n  \"phone\": \"9840099887\",\n  \"email\": \"ops@vanguard.example.com\",\n  \"customerType\": \"CORPORATE\"\n}"
+            },
+            "url": "{{baseUrl}}/customers"
+          }
+        },
+        {
+          "name": "PUT Update Customer (ID 1)",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerCode\": \"CUST-1001\",\n  \"name\": \"Apex Retail Solutions Ltd\",\n  \"phone\": \"9840011223\",\n  \"email\": \"dispatch@apexretail.example.com\",\n  \"customerType\": \"CORPORATE\"\n}"
+            },
+            "url": "{{baseUrl}}/customers/1"
+          }
+        },
+        {
+          "name": "DELETE Customer (Rejected if referenced)",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/customers/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Drivers CRUD",
+      "item": [
+        {
+          "name": "GET All Drivers",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/drivers"
+          }
+        },
+        {
+          "name": "POST Create Driver",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"driverCode\": \"DRV-2099\",\n  \"fullName\": \"Karthik Rajan\",\n  \"phone\": \"9790099887\",\n  \"licenceNumber\": \"TN09-20220099887\",\n  \"availabilityStatus\": \"AVAILABLE\"\n}"
+            },
+            "url": "{{baseUrl}}/drivers"
+          }
+        },
+        {
+          "name": "PATCH Deactivate Driver",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/drivers/4/deactivate"
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Hubs CRUD",
+      "item": [
+        {
+          "name": "GET All Hubs",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/hubs"
+          }
+        },
+        {
+          "name": "POST Create Hub",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"hubCode\": \"HUB-DEL\",\n  \"hubName\": \"Delhi Okhla Cargo Hub\",\n  \"city\": \"New Delhi\",\n  \"address\": \"Plot 88, Okhla Phase III, New Delhi 110020\",\n  \"contactNumber\": \"011-26384400\"\n}"
+            },
+            "url": "{{baseUrl}}/hubs"
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Shipments & Dashboard",
+      "item": [
+        {
+          "name": "GET Dashboard Summary",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/shipments/dashboard"
+          }
+        },
+        {
+          "name": "GET All Shipments",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/shipments"
+          }
+        },
+        {
+          "name": "GET Overdue Shipments",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/shipments?overdueOnly=true"
+          }
+        },
+        {
+          "name": "GET Shipment Timeline by Tracking Number",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/shipments/TRK-2026-0001/timeline"
+          }
+        },
+        {
+          "name": "POST Create Shipment",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"trackingNumber\": \"TRK-2026-0099\",\n  \"customerId\": 1,\n  \"driverId\": 2,\n  \"originHubId\": 1,\n  \"destinationAddress\": \"500 Residency Road\",\n  \"destinationCity\": \"Bengaluru\",\n  \"createdDate\": \"2026-11-29\",\n  \"expectedDeliveryDate\": \"2026-12-03\",\n  \"weight\": 19.75\n}"
+            },
+            "url": "{{baseUrl}}/shipments"
+          }
+        },
+        {
+          "name": "PATCH Assign Driver to Shipment",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"driverId\": 2\n}"
+            },
+            "url": "{{baseUrl}}/shipments/4/assign-driver"
+          }
+        },
+        {
+          "name": "PATCH Cancel Shipment",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/shipments/4/cancel"
+          }
+        },
+        {
+          "name": "DELETE Shipment With History (Expect 409 Conflict)",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/shipments/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Tracking Events & Negative Tests",
+      "item": [
+        {
+          "name": "POST Append Tracking Event",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"shipmentId\": 3,\n  \"eventStatus\": \"DELIVERED\",\n  \"hubId\": 1,\n  \"remarks\": \"Handed over to hospital pharmacy desk\",\n  \"updatedBy\": \"Rajesh Kumar\"\n}"
+            },
+            "url": "{{baseUrl}}/tracking-events"
+          }
+        },
+        {
+          "name": "PUT Explicit Event Correction With Remarks",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eventDateTime\": \"2026-11-28T10:30:00\",\n  \"eventStatus\": \"IN_TRANSIT\",\n  \"hubId\": 2,\n  \"remarks\": \"Correction: departed from Bengaluru Peenya hub on truck KA-01-4421\",\n  \"updatedBy\": \"Hub Supervisor\"\n}"
+            },
+            "url": "{{baseUrl}}/tracking-events/6"
+          }
+        },
+        {
+          "name": "Negative: Duplicate Tracking Number (Expect 409)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"trackingNumber\": \"TRK-2026-0001\",\n  \"customerId\": 1,\n  \"originHubId\": 1,\n  \"destinationAddress\": \"12 MG Road\",\n  \"destinationCity\": \"Pune\",\n  \"createdDate\": \"2026-11-29\",\n  \"expectedDeliveryDate\": \"2026-12-02\",\n  \"weight\": 5.00\n}"
+            },
+            "url": "{{baseUrl}}/shipments"
+          }
+        },
+        {
+          "name": "Negative: Invalid Expected Date (Expect 400)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"trackingNumber\": \"TRK-2026-BADDATE\",\n  \"customerId\": 1,\n  \"originHubId\": 1,\n  \"destinationAddress\": \"12 MG Road\",\n  \"destinationCity\": \"Pune\",\n  \"createdDate\": \"2026-11-29\",\n  \"expectedDeliveryDate\": \"2026-11-25\",\n  \"weight\": 5.00\n}"
+            },
+            "url": "{{baseUrl}}/shipments"
+          }
+        }
+      ]
+    }
+  ]
+}

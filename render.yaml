@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: logistics-tracking-backend
+    runtime: docker
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /api/shipments/dashboard
+    envVars:
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        value: "3306"
+      - key: DB_NAME
+        value: logistics_tracking_db
+      - key: DB_USERNAME
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: CORS_ALLOWED_ORIGINS
+        value: https://logistics-tracking-frontend.onrender.com
+
+  - type: web
+    name: logistics-tracking-frontend
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist/logistics-tracking-frontend/browser
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html

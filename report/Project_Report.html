@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>11. Logistics Shipment and Delivery Tracking System — Project Report</title>
+<style>
+  @page { size: A4; margin: 16mm 15mm; }
+  body {
+    font-family: 'Segoe UI', Calibri, Arial, sans-serif;
+    color: #1e293b;
+    line-height: 1.5;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 24px 28px;
+    background: #ffffff;
+  }
+  h1 { color: #1b4d6b; font-size: 26px; font-weight: 600; margin: 0 0 6px 0; }
+  .domain { color: #1b4d6b; font-weight: 700; font-size: 14px; margin-bottom: 18px; }
+  h2 { color: #1b4d6b; font-size: 19px; font-weight: 600; margin: 26px 0 10px 0; border-bottom: 1.5px solid #cbd5e1; padding-bottom: 4px; page-break-after: avoid; }
+  h3 { color: #1b4d6b; font-size: 15px; font-weight: 600; margin: 14px 0 6px 0; page-break-after: avoid; }
+  p, li { font-size: 13.5px; margin: 6px 0; }
+  ul { margin: 6px 0 12px 20px; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0 16px 0; font-size: 12.8px; }
+  th, td { border: 1px solid #64748b; padding: 7px 10px; text-align: left; vertical-align: top; }
+  th { background-color: #d9eaf7; color: #0f172a; font-weight: 700; }
+  code { background: #f1f5f9; padding: 1px 5px; border-radius: 3px; font-family: Consolas, monospace; font-size: 12px; }
+  .er-box { border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px; background: #f8fafc; margin: 12px 0; text-align: center; }
+  .shot-block { margin: 14px 0 20px 0; page-break-inside: avoid; }
+  .shot-caption { font-size: 13px; margin-bottom: 6px; }
+  .shot-img { width: 100%; border: 1px solid #cbd5e1; border-radius: 6px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+  .footer-note { font-size: 11px; color: #64748b; margin-top: 24px; border-top: 1px solid #e2e8f0; padding-top: 8px; }
+</style>
+</head>
+<body>
+
+  <h1>Logistics Shipment and Delivery Tracking System</h1>
+  <div class="domain">Domain: Logistics / Transportation</div>
+
+  <h2>1. Student and Project Details</h2>
+  <table>
+    <tr><th style="width: 34%;">Field</th><th>Student Details</th></tr>
+    <tr><td>Group/Team/Batch Name</td><td>Individual / Logistics Tracking Project</td></tr>
+    <tr><td>Student Name</td><td><strong>Koushik M</strong></td></tr>
+    <tr><td>Student ID / Register Number</td><td><strong>1BM26AI404-T</strong></td></tr>
+    <tr><td>Project Title</td><td>11. Logistics Shipment and Delivery Tracking System</td></tr>
+    <tr><td>Course / Lab / Batch</td><td>Full Stack Application Development (Angular + Spring Boot + MySQL)</td></tr>
+    <tr><td>Submission Date</td><td>29-11-2026</td></tr>
+  </table>
+
+  <h2>2. Problem Statement and Proposed Solution</h2>
+  <h3>Problem statement</h3>
+  <p>Logistics coordinators need to track consignments, customers, delivery addresses, drivers and shipment milestones. Spreadsheet-based tracking makes it difficult to identify delayed deliveries and provide accurate status updates.</p>
+
+  <h3>Proposed solution</h3>
+  <p>Develop a shipment operations application to register customers, drivers, delivery hubs, shipments and shipment tracking events. Staff can create a shipment, assign a driver and hub, record pickup/in-transit/out-for-delivery/delivered events and view shipment history. Exclude GPS tracking, route optimisation, customer SMS and security.</p>
+
+  <p><strong>Project objective and scope:</strong> Provide manual operational shipment tracking with event history and status reporting. Keep to five entities; shipment address fields are stored on the shipment to avoid a separate address entity.</p>
+  <p><strong>Target users:</strong> Dispatch coordinators, hub operators, delivery supervisors and customer service executives.</p>
+  <p><strong>Core modules:</strong></p>
+  <ul>
+    <li>Customer and driver master management</li>
+    <li>Hub directory and shipment registration</li>
+    <li>Driver/hub assignment</li>
+    <li>Shipment status event recording</li>
+    <li>Delayed and delivered shipment dashboard</li>
+  </ul>
+  <p><strong>Expected outcome:</strong> A working Angular application that persists valid data in MySQL through Spring Boot REST APIs. Demonstrate the end-to-end workflow and verify both successful and rejected operations using Postman and the UI.</p>
+
+  <h2>3. Webpage Design and Frontend Implementation</h2>
+  <table>
+    <tr><th style="width: 26%;">Angular/UI area</th><th>Required implementation and explanation</th></tr>
+    <tr><td>Dashboard</td><td><code>DashboardComponent</code> (<code>/dashboard</code>) calls <code>GET /api/shipments/dashboard</code> to display KPI counts (total, overdue, delivered, available drivers, hubs, customers), status breakdown, overdue shipments table, and recent shipments.</td></tr>
+    <tr><td>Master data pages</td><td><code>CustomersComponent</code>, <code>DriversComponent</code>, and <code>HubsComponent</code> provide list, search/filter, add, edit, details modal, driver deactivation, and guarded delete with confirmation dialogs.</td></tr>
+    <tr><td>Transaction pages</td><td><code>ShipmentsComponent</code> handles shipment registration, driver assignment, tracking-number search, status/date/overdue filters, cancellation, and delete; <code>ShipmentDetailComponent</code> renders the chronological timeline and append-only/correction event forms.</td></tr>
+    <tr><td>Angular components</td><td>Reusable standalone components in <code>src/app/shared/</code>: <code>NavbarComponent</code>, <code>StatusBadgeComponent</code>, <code>ConfirmDialogComponent</code>, <code>AlertBannerComponent</code>, and <code>LoadingSpinnerComponent</code>.</td></tr>
+    <tr><td>Angular services</td><td>Centralised <code>HttpClient</code> services (<code>CustomerService</code>, <code>DriverService</code>, <code>HubService</code>, <code>ShipmentService</code>, <code>TrackingEventService</code>) exposing typed GET/POST/PUT/PATCH/DELETE methods with shared error handling.</td></tr>
+    <tr><td>Forms and validation</td><td>Reactive Forms (<code>FormBuilder</code>, <code>Validators</code>) enforce required, length, regex pattern, positive numeric weight, and cross-field date validation (<code>expectedDeliveryDate &gt;= createdDate</code>) with field-level error messages.</td></tr>
+    <tr><td>Styling and navigation</td><td>Bootstrap 5, Bootstrap Icons, custom CSS variables (<code>styles.css</code>), and Angular Router (<code>app.routes.ts</code>) for responsive navigation.</td></tr>
+  </table>
+
+  <p><strong>Project-specific pages:</strong> Logistics dashboard with shipment status counts and overdue shipments; Customer, driver and hub master pages; Shipment creation and assignment form; Shipment tracking timeline/detail page; Search by tracking number and filter by status/date. Built strictly with Angular 18 calling the Spring Boot backend.</p>
+
+  <h2>4. Entities, Tables and CRUD Operations</h2>
+  <p>Strictly five persistent entities are implemented, with destination address fields stored directly on <code>Shipment</code>:</p>
+  <table>
+    <tr><th>Entity / Table</th><th>Fields (PK/FK shown)</th><th>Purpose and relationship</th></tr>
+    <tr><td><strong>Customer</strong> (<code>customers</code>)</td><td><code>customerId</code> (PK), <code>customerCode</code>, <code>name</code>, <code>phone</code>, <code>email</code>, <code>customerType</code></td><td>A customer can create many shipments (1 : N).</td></tr>
+    <tr><td><strong>Driver</strong> (<code>drivers</code>)</td><td><code>driverId</code> (PK), <code>driverCode</code>, <code>fullName</code>, <code>phone</code>, <code>licenceNumber</code>, <code>availabilityStatus</code></td><td>A driver can be assigned to multiple shipments over time (optional 1 : 0..N).</td></tr>
+    <tr><td><strong>Hub</strong> (<code>hubs</code>)</td><td><code>hubId</code> (PK), <code>hubCode</code>, <code>hubName</code>, <code>city</code>, <code>address</code>, <code>contactNumber</code></td><td>A hub can handle many shipments as origin hub (1 : N) and optional hub on tracking events.</td></tr>
+    <tr><td><strong>Shipment</strong> (<code>shipments</code>)</td><td><code>shipmentId</code> (PK), <code>trackingNumber</code>, <code>customerId</code> (FK), <code>driverId</code> (FK nullable), <code>originHubId</code> (FK), <code>destinationAddress</code>, <code>destinationCity</code>, <code>createdDate</code>, <code>expectedDeliveryDate</code>, <code>shipmentStatus</code>, <code>weight</code></td><td>Each shipment belongs to one customer and has an origin hub and optional assigned driver.</td></tr>
+    <tr><td><strong>TrackingEvent</strong> (<code>tracking_events</code>)</td><td><code>eventId</code> (PK), <code>shipmentId</code> (FK), <code>eventDateTime</code>, <code>eventStatus</code>, <code>hubId</code> (FK nullable), <code>remarks</code>, <code>updatedBy</code></td><td>One shipment has many tracking events (1 : N); optional hub reference.</td></tr>
+  </table>
+
+  <p><strong>CRUD expectations:</strong> Full CRUD for all five entities. Tracking events are append-only by default, allowing explicit updates only with mandatory audit remarks (&ge; 5 chars). Shipment status automatically synchronizes with its latest valid event, and deletion of shipments with tracking history is rejected (<code>409 Conflict</code>).</p>
+
+  <div class="er-box">
+    <div style="font-weight:700; color:#1b4d6b; margin-bottom:8px; font-size:13px;">Entity-Relationship (ER) Diagram — 5 InnoDB Tables</div>
+    <svg viewBox="0 0 880 330" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" style="font-family: Consolas, monospace; font-size: 11px;">
+      <!-- CUSTOMER -->
+      <rect x="15" y="15" width="210" height="125" rx="6" fill="#ffffff" stroke="#1b4d6b" stroke-width="1.5"/>
+      <rect x="15" y="15" width="210" height="24" rx="6" fill="#d9eaf7" stroke="#1b4d6b" stroke-width="1.5"/>
+      <text x="120" y="31" text-anchor="middle" font-weight="bold" fill="#0f172a">CUSTOMER (customers)</text>
+      <text x="25" y="55" fill="#1e293b">PK  customer_id (BIGINT)</text>
+      <text x="25" y="72" fill="#1e293b">UK  customer_code</text>
+      <text x="25" y="89" fill="#1e293b">    name, phone</text>
+      <text x="25" y="106" fill="#1e293b">UK  email</text>
+      <text x="25" y="123" fill="#1e293b">    customer_type</text>
+
+      <!-- DRIVER -->
+      <rect x="15" y="185" width="210" height="125" rx="6" fill="#ffffff" stroke="#1b4d6b" stroke-width="1.5"/>
+      <rect x="15" y="185" width="210" height="24" rx="6" fill="#d9eaf7" stroke="#1b4d6b" stroke-width="1.5"/>
+      <text x="120" y="201" text-anchor="middle" font-weight="bold" fill="#0f172a">DRIVER (drivers)</text>
+      <text x="25" y="225" fill="#1e293b">PK  driver_id (BIGINT)</text>
+      <text x="25" y="242" fill="#1e293b">UK  driver_code</text>
+      <text x="25" y="259" fill="#1e293b">    full_name, phone</text>
+      <text x="25" y="276" fill="#1e293b">UK  licence_number</text>
+      <text x="25" y="293" fill="#1e293b">    availability_status</text>
+
+      <!-- SHIPMENT -->
+      <rect x="315" y="25" width="250" height="190" rx="6" fill="#ffffff" stroke="#1b4d6b" stroke-width="2"/>
+      <rect x="315" y="25" width="250" height="24" rx="6" fill="#d9eaf7" stroke="#1b4d6b" stroke-width="2"/>
+      <text x="440" y="41" text-anchor="middle" font-weight="bold" fill="#0f172a">SHIPMENT (shipments)</text>
+      <text x="325" y="65" fill="#1e293b">PK  shipment_id (BIGINT)</text>
+      <text x="325" y="82" fill="#1e293b">UK  tracking_number</text>
+      <text x="325" y="99" fill="#1e293b">FK  customer_id (NOT NULL)</text>
+      <text x="325" y="116" fill="#0369a1">FK  driver_id (NULLABLE)</text>
+      <text x="325" y="133" fill="#1e293b">FK  origin_hub_id (NOT NULL)</text>
+      <text x="325" y="150" fill="#1e293b">    destination_address, city</text>
+      <text x="325" y="167" fill="#1e293b">    created_date, expected_date</text>
+      <text x="325" y="184" fill="#1e293b">    shipment_status</text>
+      <text x="325" y="201" fill="#1e293b">    weight DECIMAL(10,2)</text>
+
+      <!-- HUB -->
+      <rect x="650" y="15" width="215" height="125" rx="6" fill="#ffffff" stroke="#1b4d6b" stroke-width="1.5"/>
+      <rect x="650" y="15" width="215" height="24" rx="6" fill="#d9eaf7" stroke="#1b4d6b" stroke-width="1.5"/>
+      <text x="757" y="31" text-anchor="middle" font-weight="bold" fill="#0f172a">HUB (hubs)</text>
+      <text x="660" y="55" fill="#1e293b">PK  hub_id (BIGINT)</text>
+      <text x="660" y="72" fill="#1e293b">UK  hub_code</text>
+      <text x="660" y="89" fill="#1e293b">    hub_name, city</text>
+      <text x="660" y="106" fill="#1e293b">    address</text>
+      <text x="660" y="123" fill="#1e293b">    contact_number</text>
+
+      <!-- TRACKING_EVENT -->
+      <rect x="630" y="180" width="235" height="135" rx="6" fill="#ffffff" stroke="#1b4d6b" stroke-width="1.5"/>
+      <rect x="630" y="180" width="235" height="24" rx="6" fill="#d9eaf7" stroke="#1b4d6b" stroke-width="1.5"/>
+      <text x="747" y="196" text-anchor="middle" font-weight="bold" fill="#0f172a">TRACKING_EVENT</text>
+      <text x="640" y="220" fill="#1e293b">PK  event_id (BIGINT)</text>
+      <text x="640" y="237" fill="#1e293b">FK  shipment_id (NOT NULL)</text>
+      <text x="640" y="254" fill="#1e293b">    event_date_time, event_status</text>
+      <text x="640" y="271" fill="#0369a1">FK  hub_id (NULLABLE)</text>
+      <text x="640" y="288" fill="#1e293b">    remarks, updated_by</text>
+
+      <!-- Relationships -->
+      <line x1="225" y1="75" x2="315" y2="95" stroke="#1b4d6b" stroke-width="1.6"/>
+      <text x="235" y="70" fill="#1b4d6b" font-weight="bold">1</text>
+      <text x="290" y="88" fill="#1b4d6b" font-weight="bold">0..*</text>
+
+      <line x1="225" y1="240" x2="315" y2="115" stroke="#0369a1" stroke-width="1.6" stroke-dasharray="5,3"/>
+      <text x="232" y="225" fill="#0369a1" font-weight="bold">0..1 (opt)</text>
+      <text x="285" y="138" fill="#0369a1" font-weight="bold">0..*</text>
+
+      <line x1="650" y1="80" x2="565" y2="130" stroke="#1b4d6b" stroke-width="1.6"/>
+      <text x="635" y="75" fill="#1b4d6b" font-weight="bold">1</text>
+      <text x="572" y="122" fill="#1b4d6b" font-weight="bold">0..*</text>
+
+      <line x1="565" y1="185" x2="630" y2="235" stroke="#1b4d6b" stroke-width="1.6"/>
+      <text x="572" y="180" fill="#1b4d6b" font-weight="bold">1</text>
+      <text x="605" y="228" fill="#1b4d6b" font-weight="bold">0..*</text>
+
+      <line x1="755" y1="140" x2="755" y2="180" stroke="#0369a1" stroke-width="1.6" stroke-dasharray="5,3"/>
+      <text x="762" y="156" fill="#0369a1" font-weight="bold">0..1 (opt)</text>
+      <text x="762" y="175" fill="#0369a1" font-weight="bold">0..*</text>
+    </svg>
+  </div>
+
+  <h2>5. Frontend, Backend, Database and Connectivity</h2>
+  <table>
+    <tr><th style="width: 22%;">Layer</th><th>Implementation in this project</th></tr>
+    <tr><td>Frontend</td><td>Angular 18 components, Router, Reactive Forms, and centralized Angular services using <code>HttpClient</code>.</td></tr>
+    <tr><td>API / connectivity</td><td>JSON REST requests over HTTP (<code>http://localhost:8080/api/**</code>) with CORS enabled for <code>http://localhost:4200</code>.</td></tr>
+    <tr><td>Backend</td><td>Spring Boot 3.3 REST controllers delegate to transactional service classes; repositories use Spring Data JPA; <code>@RestControllerAdvice</code> handles structured JSON errors.</td></tr>
+    <tr><td>Database</td><td>MySQL 8.0 InnoDB tables in <code>logistics_tracking_db</code> persisting all 5 entities across restarts.</td></tr>
+    <tr><td>Testing tools</td><td>Spring Boot MockMvc Integration Tests, Postman collection, Browser DevTools, MySQL CLI / Workbench.</td></tr>
+  </table>
+  <p><strong>REST API resources:</strong> <code>/api/customers</code>, <code>/api/drivers</code>, <code>/api/hubs</code>, <code>/api/shipments</code>, <code>/api/tracking-events</code>, <code>GET /api/shipments/dashboard</code>, and <code>GET /api/shipments/{trackingNumber}/timeline</code> (supporting GET, POST, PUT, PATCH, DELETE with meaningful HTTP status codes).</p>
+
+  <h2>6. Back-end Server</h2>
+  <p>The project uses a live Spring Boot 3.3 REST API connected to MySQL 8.0 (<code>MySQL80</code>, database <code>logistics_tracking_db</code>). Database credentials are supplied via environment variables or gitignored <code>application-local.properties</code>. All data persists across server restarts.</p>
+
+  <h2>7. Screenshots: Step-by-Step Evidence</h2>
+
+  <div class="shot-block">
+    <div class="shot-caption"><strong>Screenshot 1 – Project setup:</strong> Angular and Spring Boot project structure, key folders, and configuration files.</div>
+    <img class="shot-img" src="screenshots/screenshot_1_setup.png" alt="Screenshot 1 - Project setup">
+  </div>
+
+  <div class="shot-block">
+    <div class="shot-caption"><strong>Screenshot 2 – Home/dashboard:</strong> Main Logistics Operations Dashboard with KPI cards, status breakdown, and overdue shipments alert table.</div>
+    <img class="shot-img" src="screenshots/screenshot_2_dashboard.png" alt="Screenshot 2 - Dashboard">
+  </div>
+
+  <div class="shot-block">
+    <div class="shot-caption"><strong>Screenshot 3 – Create:</strong> Valid shipment creation (<code>TRK-2026-0006</code>) and newly persisted record confirmation.</div>
+    <img class="shot-img" src="screenshots/screenshot_3_create.png" alt="Screenshot 3 - Create">
+  </div>
+
+  <div class="shot-block">
+    <div class="shot-caption"><strong>Screenshot 4 – Read/list:</strong> Shipment tracking timeline/detail page for <code>TRK-2026-0001</code> showing 4 chronological milestones.</div>
+    <img class="shot-img" src="screenshots/screenshot_4_read_detail.png" alt="Screenshot 4 - Read/Detail">
+  </div>
+
+  <div class="shot-block">
+    <div class="shot-caption"><strong>Screenshot 5 – Update:</strong> Editing <code>TRK-2026-0006</code> (weight 14.50 &rarr; 18.00 kg, expected date 2026-12-04 &rarr; 2026-12-05) and updated persisted row.</div>
+    <img class="shot-img" src="screenshots/screenshot_5_update.png" alt="Screenshot 5 - Update">
+  </div>
+
+  <div class="shot-block">
+    <div class="shot-caption"><strong>Screenshot 6 – Delete/status:</strong> Permitted deletion of <code>TRK-2026-0006</code> (no tracking history) and resulting shipment list.</div>
+    <img class="shot-img" src="screenshots/screenshot_6_delete.png" alt="Screenshot 6 - Delete">
+  </div>
+
+  <div class="shot-block">
+    <div class="shot-caption"><strong>Screenshot 7 – API/backend:</strong> Live Spring Boot REST API verification for <code>GET</code>, <code>POST</code>, <code>PUT</code>, and <code>DELETE</code> operations.</div>
+    <img class="shot-img" src="screenshots/screenshot_7_api.png" alt="Screenshot 7 - API/Backend">
+  </div>
+
+  <div class="shot-block">
+    <div class="shot-caption"><strong>Screenshot 8 – Database:</strong> MySQL 8.0 tables, sample rows, and foreign-key constraints in <code>logistics_tracking_db</code>.</div>
+    <img class="shot-img" src="screenshots/screenshot_8_database.png" alt="Screenshot 8 - Database">
+  </div>
+
+  <h2>8. Source Code and GitHub Link</h2>
+  <p>Complete Angular and Spring Boot source code includes <code>README.md</code>, <code>backend/pom.xml</code>, <code>frontend/package.json</code>, <code>database/schema.sql</code>, <code>database/sample-data.sql</code>, and <code>postman/Logistics_Tracking_System.postman_collection.json</code>. Secret files (<code>application-local.properties</code>, <code>.env</code>) are excluded via <code>.gitignore</code>.</p>
+  <p><strong>GitHub / Archive Link:</strong> [Insert GitHub repository URL or attach ZIP archive]</p>
+
+  <h2>9. Testing and Results</h2>
+  <table>
+    <tr>
+      <th style="width: 22%;">Test case</th>
+      <th style="width: 28%;">Steps / input</th>
+      <th style="width: 26%;">Expected result</th>
+      <th style="width: 24%;">Actual result</th>
+    </tr>
+    <tr>
+      <td><strong>TC-01: Create customer, driver, hub &amp; shipment</strong></td>
+      <td>Created master records and registered <code>TRK-2026-0006</code> via UI &amp; <code>POST /api/shipments</code>.</td>
+      <td>Records persist (<code>201 Created</code>); shipment starts in <code>CREATED</code> status.</td>
+      <td><strong>PASS</strong> — Persisted in MySQL and rendered in Shipments list.</td>
+    </tr>
+    <tr>
+      <td><strong>TC-02: Assign driver &amp; record tracking events</strong></td>
+      <td>Assigned driver and appended <code>PICKED_UP</code>, <code>IN_TRANSIT</code>, <code>DELIVERED</code> events + correction remarks.</td>
+      <td>Driver linked; events ordered; shipment status synchronized to <code>DELIVERED</code>.</td>
+      <td><strong>PASS</strong> — Verified via <code>LogisticsTrackingIntegrationTest</code>.</td>
+    </tr>
+    <tr>
+      <td><strong>TC-03: Search tracking # &amp; timeline order</strong></td>
+      <td>Queried <code>GET /api/shipments/TRK-2026-0001/timeline</code> and opened <code>/tracking/TRK-2026-0001</code>.</td>
+      <td>Chronological milestone order (<code>PICKED_UP</code> &rarr; <code>DELIVERED</code>).</td>
+      <td><strong>PASS</strong> — HTTP <code>200 OK</code>; all 4 events rendered in order.</td>
+    </tr>
+    <tr>
+      <td><strong>TC-04: Reject duplicate tracking #, invalid date &amp; history delete</strong></td>
+      <td>Tested duplicate tracking #, <code>expectedDeliveryDate &lt; createdDate</code>, and deleting shipment with vs. without events.</td>
+      <td><code>409 Conflict</code> on duplicate/history delete; <code>400 Bad Request</code> on invalid date; <code>204</code> on empty delete.</td>
+      <td><strong>PASS</strong> — All negative rules enforced; empty <code>TRK-2026-0006</code> deleted cleanly.</td>
+    </tr>
+    <tr>
+      <td><strong>TC-05: Overdue shipment dashboard</strong></td>
+      <td>Opened <code>/dashboard</code> with past-due active shipments <code>TRK-2026-0002</code> and <code>TRK-2026-0005</code>.</td>
+      <td>Overdue count = 2 and both shipments highlighted in Overdue table.</td>
+      <td><strong>PASS</strong> — Dashboard KPI and Overdue table displayed both records.</td>
+    </tr>
+  </table>
+
+  <div class="footer-note">Prepared for Koushik M (USN: 1BM26AI404-T) — 11. Logistics Shipment and Delivery Tracking System.</div>
+</body>
+</html>
