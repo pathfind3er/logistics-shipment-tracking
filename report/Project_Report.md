@@ -223,7 +223,7 @@ The Spring Boot REST API connects directly to MySQL 8.0 (`logistics_tracking_db`
   - `frontend/package.json` & `frontend/src/` — Angular 18 SPA source
   - `database/schema.sql` & `database/sample-data.sql` — MySQL 8.0 InnoDB schema and seed data
   - `postman/Logistics_Tracking_System.postman_collection.json` — Postman v2.1 API test collection
-- **GitHub / ZIP Link:** `[Insert GitHub repository URL or attach ZIP archive]`
+- **GitHub / ZIP Link:** https://github.com/pathfind3er/logistics-shipment-tracking
 - **Secret Hygiene:** `.gitignore` excludes `application-local.properties`, `.env`, `node_modules/`, `target/`, and `dist/`. No database passwords, API tokens, or personal credentials are committed.
 
 ---
