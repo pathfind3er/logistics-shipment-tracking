@@ -69,4 +69,11 @@ npm start           # Starts Angular dev server on http://localhost:4200
 | Tracking Events | `GET`, `POST`, `PUT`, `DELETE` | `/api/tracking-events` | Append events; `PUT` requires correction remarks; syncs shipment status |
 
 ## Security Note
-Do not commit database passwords, tokens, or personal credentials. `application.properties` reads `DB_USERNAME` and `DB_PASSWORD` from environment variables.
+Do not commit database passwords, tokens, or personal credentials. `application.properties` reads `DB_USERNAME` and `DB_PASSWORD` from environment variables (and optionally a gitignored `backend/application-local.properties`).
+
+## Deploying on Render
+The repository includes a Render Blueprint (`render.yaml`), `backend/Dockerfile`, and `frontend/src/environments/environment.prod.ts`:
+1. Provision a MySQL 8.0 database (e.g. Aiven, TiDB Cloud, or Railway) and execute `database/schema.sql` and `database/sample-data.sql`.
+2. Push this repository to GitHub.
+3. In Render Dashboard, choose **New + -> Blueprint**, select your GitHub repo, and enter the MySQL credentials (`DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USERNAME`, `DB_PASSWORD`) when prompted.
+4. Once `logistics-tracking-backend` and `logistics-tracking-frontend` deploy, confirm `frontend/src/environments/environment.prod.ts` matches your backend `.onrender.com` URL and `CORS_ALLOWED_ORIGINS` matches your frontend `.onrender.com` URL.
