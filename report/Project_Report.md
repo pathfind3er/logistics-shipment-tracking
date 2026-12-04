@@ -9,8 +9,8 @@
 | Field | Student to complete |
 |---|---|
 | Group/Team/Batch Name | Group 17 |
-| Student Name | Koushik M |
-| Student ID / Register Number | 1BM26AI404-T |
+| Student Name | 1. Koushik M<br>2. Ashlesh Shetty<br>3. Arjun S V<br>4. Ishan V |
+| Student ID / Register Number | 1. 1BM26AI404-T<br>2. IBF25AI030<br>3. IBF25AI025<br>4. 1BF25AI053 |
 | Project Title | 11. Logistics Shipment and Delivery Tracking System |
 | Course / Lab / Batch | 26AM3SDL1A — JAVA FULL STACK DEVELOPMENT |
 | Submission Date | 04-12-2026 |
