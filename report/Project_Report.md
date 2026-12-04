@@ -8,12 +8,12 @@
 
 | Field | Student to complete |
 |---|---|
-| Group/Team/Batch Name | Individual / Logistics Tracking Project |
+| Group/Team/Batch Name | Group 17 |
 | Student Name | Koushik M |
 | Student ID / Register Number | 1BM26AI404-T |
 | Project Title | 11. Logistics Shipment and Delivery Tracking System |
-| Course / Lab / Batch | Full Stack Application Development (Angular + Spring Boot + MySQL) |
-| Submission Date | 29-11-2026 |
+| Course / Lab / Batch | 26AM3SDL1A — JAVA FULL STACK DEVELOPMENT |
+| Submission Date | 04-12-2026 |
 
 ---
 
@@ -224,6 +224,9 @@ The Spring Boot REST API connects directly to MySQL 8.0 (`logistics_tracking_db`
   - `database/schema.sql` & `database/sample-data.sql` — MySQL 8.0 InnoDB schema and seed data
   - `postman/Logistics_Tracking_System.postman_collection.json` — Postman v2.1 API test collection
 - **GitHub / ZIP Link:** https://github.com/pathfind3er/logistics-shipment-tracking
+- **Live Render Deployment:**
+  - Frontend: https://logistics-tracking-frontend-k25m.onrender.com
+  - Backend API: https://logistics-tracking-backend-cmn4.onrender.com/api/shipments/dashboard
 - **Secret Hygiene:** `.gitignore` excludes `application-local.properties`, `.env`, `node_modules/`, `target/`, and `dist/`. No database passwords, API tokens, or personal credentials are committed.
 
 ---
